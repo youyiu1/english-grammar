@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+vendor/
+
+# system / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# logs / temp
+*.log
+*.tmp
+.env
+.env.*
