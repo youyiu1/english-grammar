@@ -364,7 +364,7 @@
       .road-step:not(:last-child)::after { display:none; }
       .wc-strip { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr 1fr; }
-      .topnav { display:flex; flex-wrap:wrap; width:100%; justify-content:center; order:3; }
+      .topnav { display:none; flex-wrap:wrap; width:100%; justify-content:center; order:3; }
       .topbar { flex-wrap:wrap; gap:8px; }
     }
     @media (max-width: 620px) {
@@ -628,6 +628,19 @@
     .quiz-done.show { display:block; }
     .quiz-done b { color: var(--mint); }
 
+
+    /* ====================================================================
+       V10：手机端导航折叠 —— 窄屏默认收起，点 ☰ 菜单 展开
+       ==================================================================== */
+    .nav-toggle { display:none; align-items:center; justify-content:center; height:30px; padding:0 10px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); color:var(--text-soft); font-size:11px; cursor:pointer; white-space:nowrap; }
+    .nav-toggle:hover { border-color:var(--mint); color:var(--mint); }
+    html[data-theme="light"] .nav-toggle { background:#f2f7fb; }
+    @media (max-width: 980px) {
+      .nav-toggle { display:inline-flex; }
+      .topnav.open { display:flex; flex-wrap:wrap; width:100%; justify-content:center; order:3; gap:3px; padding-top:2px; }
+      .topnav.open a { padding:8px 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -658,7 +671,7 @@
           <span class="brand-sub">江西专升本英语 · 单词 · 词法 · 句子成分 · 时态</span>
         </span>
       </a>
-      <nav class="topnav" aria-label="页面切换">
+      <nav class="topnav" id="topnav" aria-label="页面切换">
         <a href="#page-home" class="nav-tab active" data-page="home">总览</a>
         <a href="#page-vocab" class="nav-tab" data-page="vocab">单词</a>
         <a href="#page-form" class="nav-tab" data-page="form">词变形</a>
@@ -674,6 +687,7 @@
           <input id="siteSearch" type="search" placeholder="搜：单词 / 名词 / 现在完成时…" autocomplete="off" aria-label="搜索知识点">
           <span class="search-count" id="searchCount"></span>
         </label>
+        <button class="nav-toggle" id="navToggle" type="button" aria-controls="topnav" aria-expanded="false" aria-label="打开导航菜单">☰ 菜单</button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到白色主题" aria-pressed="false" title="切换到白色主题">☀ 白</button>
       </div>
     </header>
@@ -2223,6 +2237,25 @@
       sync();
     });
     sync();
+  })();
+
+
+  /* 手机端导航折叠（☰ 菜单 / ✕ 关闭） */
+  (function initNavToggle() {
+    const btn = document.getElementById('navToggle');
+    const nav = document.getElementById('topnav');
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '✕ 关闭' : '☰ 菜单';
+      btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !e.target.closest('#topnav') && !e.target.closest('#navToggle')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 980) setOpen(false); });
   })();
 
   </script>

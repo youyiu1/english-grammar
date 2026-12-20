@@ -1483,3 +1483,21 @@
     });
     sync();
   })();
+
+  /* 手机端导航折叠（☰ 菜单 / ✕ 关闭） */
+  (function initNavToggle() {
+    const btn = document.getElementById('navToggle');
+    const nav = document.getElementById('topnav');
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '✕ 关闭' : '☰ 菜单';
+      btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !e.target.closest('#topnav') && !e.target.closest('#navToggle')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 980) setOpen(false); });
+  })();
