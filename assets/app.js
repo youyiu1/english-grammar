@@ -644,21 +644,8 @@
     suffix: [['-er', 'teacher', '老师'], ['-tion', 'action', '行动'], ['-ful', 'helpful', '有帮助的'], ['-less', 'careless', '粗心的'], ['-ly', 'quickly', '快速地'], ['-ment', 'development', '发展']]
   };
 
-  /* 语法小测题库 */
-  const QUIZ = [
-    { q: '下列单词中，哪一个是形容词？', opts: ['quickly', 'beauty', 'beautiful', 'beautify'], ans: 2, exp: 'beautiful 是形容词（美丽的）；quickly 是副词，beauty 是名词，beautify 是动词。' },
-    { q: '在句子 “She sings beautifully.” 中，beautifully 是什么词性？', opts: ['形容词', '副词', '名词', '数词'], ans: 1, exp: '它修饰动词 sings，所以是副词。' },
-    { q: '“I have two pencils.” 中的 two 属于______。', opts: ['序数词', '基数词', '冠词', '代词'], ans: 1, exp: '表示数量多少是基数词；表示顺序才是序数词（first, second）。' },
-    { q: '“She is a teacher.” 中 a 是______。', opts: ['定冠词', '不定冠词', '零冠词', '代词'], ans: 1, exp: 'a / an 是不定冠词，表泛指；the 是定冠词，表特指。' },
-    { q: '“They enjoyed themselves at the party.” 中 themselves 是______。', opts: ['人称代词', '物主代词', '反身代词', '指示代词'], ans: 2, exp: '反身代词：myself、yourself、himself、herself、itself、ourselves、yourselves、themselves。' },
-    { q: '“He has finished his homework.” 用了什么时态？', opts: ['一般过去时', '现在完成时', '过去完成时', '现在进行时'], ans: 1, exp: 'has + 过去分词 = 现在完成时，强调对现在的影响。' },
-    { q: 'If it ______ tomorrow, we will stay at home.', opts: ['rains', 'will rain', 'rained', 'was raining'], ans: 0, exp: '主将从现：if 引导的条件状语从句用一般现在时表将来。' },
-    { q: '“The news made us happy.” 中 happy 是什么成分？', opts: ['定语', '状语', '宾语补足语', '表语'], ans: 2, exp: 'make + 宾语 + 形容词，happy 补充说明宾语 us，是宾语补足语。' },
-    { q: '“The book on the desk is mine.” 中 on the desk 是什么成分？', opts: ['状语', '定语', '表语', '同位语'], ans: 1, exp: 'on the desk 修饰名词 the book，作后置定语。' },
-    { q: '“She ______ TV when I came in.” 应填______。', opts: ['watches', 'watched', 'was watching', 'is watching'], ans: 2, exp: 'when 引导的过去时间里，主句表示「那时正在做」，用过去进行时。' },
-    { q: '“Tom, our monitor, is a good boy.” 中 our monitor 是______。', opts: ['主语', '同位语', '定语', '表语'], ans: 1, exp: 'our monitor 与 Tom 指同一个人，是同位语。' },
-    { q: '下列哪一组词全部是副词？', opts: ['careful, happy, quick', 'carefully, quickly, happily', 'careful, quickly, happiness', 'carefully, happy, quick'], ans: 1, exp: '形容词 + ly 多数变成副词：carefully, quickly, happily。' }
-  ];
+  /* 语法小测题库：5 组 × 12 题 = 60 题 */
+  const QUIZ_SETS = [{"name":"基础词性","items":[{"q":"下列单词中，哪一个是形容词？","opts":["quickly","beauty","beautiful","beautify"],"ans":2,"exp":"beautiful 是形容词（美丽的）；quickly 是副词，beauty 是名词，beautify 是动词。"},{"q":"在句子 “She sings beautifully.” 中，beautifully 是什么词性？","opts":["形容词","副词","名词","数词"],"ans":1,"exp":"它修饰动词 sings，所以是副词。"},{"q":"“I have two pencils.” 中的 two 属于______。","opts":["序数词","基数词","冠词","代词"],"ans":1,"exp":"表示数量多少是基数词；表示顺序才是序数词（first, second）。"},{"q":"“She is a teacher.” 中 a 是______。","opts":["定冠词","不定冠词","零冠词","代词"],"ans":1,"exp":"a / an 是不定冠词，表泛指；the 是定冠词，表特指。"},{"q":"“They enjoyed themselves at the party.” 中 themselves 是______。","opts":["人称代词","物主代词","反身代词","指示代词"],"ans":2,"exp":"反身代词：myself、yourself、himself、herself、itself、ourselves、yourselves、themselves。"},{"q":"“He has finished his homework.” 用了什么时态？","opts":["一般过去时","现在完成时","过去完成时","现在进行时"],"ans":1,"exp":"has + 过去分词 = 现在完成时，强调对现在的影响。"},{"q":"If it ______ tomorrow, we will stay at home.","opts":["rains","will rain","rained","was raining"],"ans":0,"exp":"主将从现：if 引导的条件状语从句用一般现在时表将来。"},{"q":"“The news made us happy.” 中 happy 是什么成分？","opts":["定语","状语","宾语补足语","表语"],"ans":2,"exp":"make + 宾语 + 形容词，happy 补充说明宾语 us，是宾语补足语。"},{"q":"“The book on the desk is mine.” 中 on the desk 是什么成分？","opts":["状语","定语","表语","同位语"],"ans":1,"exp":"on the desk 修饰名词 the book，作后置定语。"},{"q":"“She ______ TV when I came in.” 应填______。","opts":["watches","watched","was watching","is watching"],"ans":2,"exp":"when 引导的过去时间里，主句表示「那时正在做」，用过去进行时。"},{"q":"“Tom, our monitor, is a good boy.” 中 our monitor 是______。","opts":["主语","同位语","定语","表语"],"ans":1,"exp":"our monitor 与 Tom 指同一个人，是同位语。"},{"q":"下列哪一组词全部是副词？","opts":["careful, happy, quick","carefully, quickly, happily","careful, quickly, happiness","carefully, happy, quick"],"ans":1,"exp":"形容词 + ly 多数变成副词：carefully, quickly, happily。"}]},{"name":"词法基础","items":[{"q":"“There are three ______ in the room.”","opts":["woman","women","womans","womenes"],"ans":1,"exp":"woman 的复数是 women（不规则变化）。"},{"q":"“I bought two ______ of bread.”","opts":["piece","pieces","piece’s","piecees"],"ans":1,"exp":"可数名词 piece 的复数是 pieces：two pieces of bread。"},{"q":"“This is ______ useful book.”","opts":["a","an","the","/"],"ans":0,"exp":"useful 的读音以 /j/ 开头（辅音音素），所以用 a，不用 an。"},{"q":"“He is good ______ English.”","opts":["at","in","on","of"],"ans":0,"exp":"固定搭配 be good at...「擅长……」。"},{"q":"“She ______ to school every day.”","opts":["go","goes","going","went"],"ans":1,"exp":"一般现在时，主语 She 是第三人称单数，动词用 goes。"},{"q":"“Look! The children ______ in the playground.”","opts":["play","plays","are playing","played"],"ans":2,"exp":"Look! 提示动作正在发生，用现在进行时 are playing。"},{"q":"“I ______ my homework already.”","opts":["finish","finished","have finished","will finish"],"ans":2,"exp":"already 是现在完成时的标志词：have + 过去分词。"},{"q":"“They ______ football when the rain started.”","opts":["played","were playing","are playing","play"],"ans":1,"exp":"when 引导的过去时间点，主句用过去进行时表示「那时正在做」。"},{"q":"“If it ______ tomorrow, we will go for a picnic.”","opts":["rain","rains","will rain","rained"],"ans":1,"exp":"主将从现：if 从句用一般现在时，主句用一般将来时。"},{"q":"“The book ______ on the desk is mine.”","opts":["who","which","whose","what"],"ans":1,"exp":"先行词 book 是物，定语从句用 which 或 that 引导。"},{"q":"“She is ______ than her sister.”","opts":["tall","taller","tallest","more tall"],"ans":1,"exp":"than 前面用比较级：tall → taller。"},{"q":"“______ you like a cup of tea?”","opts":["Do","Would","Are","Have"],"ans":1,"exp":"Would you like...? 是表示客气邀请的固定句型。"}]},{"name":"时态与语态","items":[{"q":"He ______ to Beijing twice.","opts":["has gone","has been","went","goes"],"ans":1,"exp":"has been to 表示「去过（已经回来）」；has gone to 表示「去了（还没回来）」。"},{"q":"She ______ in this city since 2018.","opts":["lives","lived","has lived","will live"],"ans":2,"exp":"since + 时间点，用现在完成时 has lived，表示从 2018 持续到现在。"},{"q":"By the time I arrived, the film ______.","opts":["began","has begun","had begun","was begun"],"ans":2,"exp":"「到过去某时为止已经完成」用过去完成时 had + 过去分词。"},{"q":"The bridge ______ in 1990.","opts":["built","was built","builds","has built"],"ans":1,"exp":"桥是被建的，过去时被动语态：was built。"},{"q":"English ______ by many people around the world.","opts":["speaks","is spoken","speaking","was speaking"],"ans":1,"exp":"英语被说，一般现在时被动语态：is spoken。"},{"q":"We ______ to have a test next week.","opts":["tell","are told","telling","told"],"ans":1,"exp":"我们被告知，用一般现在时被动语态：are told。"},{"q":"The room ______ every day.","opts":["cleans","is cleaned","cleaning","clean"],"ans":1,"exp":"房间每天被打扫，一般现在时被动语态：is cleaned。"},{"q":"He said that he ______ the next day.","opts":["will come","would come","comes","came"],"ans":1,"exp":"主句是过去时，从句中的 will 要变成 would（过去将来时）。"},{"q":"This time tomorrow I ______ to Shanghai.","opts":["fly","will be flying","flew","have flown"],"ans":1,"exp":"将来某一时刻正在做，用将来进行时：will be flying。"},{"q":"By next year, she ______ from college.","opts":["graduates","will graduate","will have graduated","had graduated"],"ans":2,"exp":"by + 将来时间，用将来完成时：will have graduated。"},{"q":"I ______ my key. I can’t find it anywhere.","opts":["lost","have lost","am losing","will lose"],"ans":1,"exp":"强调对现在的影响（现在找不到钥匙），用现在完成时 have lost。"},{"q":"It ______ for two hours now.","opts":["has been raining","is raining","rained","rains"],"ans":0,"exp":"for + 时间段，表示动作持续到现在，用现在完成进行时：has been raining。"}]},{"name":"句子成分","items":[{"q":"在 “The little boy gave me a book.” 中，me 是什么成分？","opts":["主语","宾语","表语","状语"],"ans":1,"exp":"give sb sth 中 me 是间接宾语，属于宾语。"},{"q":"在 “She looks happy.” 中，happy 是什么成分？","opts":["定语","状语","表语","宾语补足语"],"ans":2,"exp":"look 是系动词，后面的 happy 说明主语 She 的状态，作表语。"},{"q":"在 “We planted trees yesterday.” 中，yesterday 是什么成分？","opts":["定语","状语","表语","主语"],"ans":1,"exp":"yesterday 表示动作发生的时间，是时间状语。"},{"q":"在 “The man in a black coat is my uncle.” 中，in a black coat 是什么成分？","opts":["定语","状语","表语","同位语"],"ans":0,"exp":"in a black coat 修饰名词 the man，作后置定语。"},{"q":"在 “My sister is a nurse.” 中，a nurse 是什么成分？","opts":["宾语","表语","定语","状语"],"ans":1,"exp":"is 是系动词，a nurse 说明主语的身份，作表语。"},{"q":"在 “My hobby is reading.” 中，reading 是什么成分？","opts":["主语","谓语","表语","宾语"],"ans":2,"exp":"is 是系动词；动名词 reading 作表语。"},{"q":"“The sun rises in the east.” 属于哪种基本句型？","opts":["S + V","S + V + O","S + V + P","S + V + O + C"],"ans":0,"exp":"rises 是不及物动词，后面不需要接宾语：主语 + 谓语（S + V）。"},{"q":"“She gave me a pen.” 属于哪种基本句型？","opts":["S + V","S + V + O","S + V + IO + DO","S + V + O + C"],"ans":2,"exp":"gave + 间接宾语 me + 直接宾语 a pen：S + V + IO + DO。"},{"q":"在 “We elected him our monitor.” 中，our monitor 是什么成分？","opts":["宾语","表语","宾语补足语","同位语"],"ans":2,"exp":"our monitor 补充说明宾语 him 的身份，是宾语补足语。"},{"q":"在 “The news made us excited.” 中，excited 是什么成分？","opts":["定语","状语","宾语补足语","表语"],"ans":2,"exp":"make + 宾语 us + 形容词 excited，excited 是宾语补足语。"},{"q":"在 “Tom, my best friend, is a doctor.” 中，my best friend 是什么成分？","opts":["主语","同位语","定语","表语"],"ans":1,"exp":"my best friend 与 Tom 指同一个人，是同位语。"},{"q":"在 “To learn English is important.” 中，To learn English 是什么成分？","opts":["主语","宾语","表语","状语"],"ans":0,"exp":"不定式短语 To learn English 位于句首，是句子的主语。"}]},{"name":"词形转换","items":[{"q":"The teacher’s ______ was clear to everyone.","opts":["explain","explanation","explaining","explained"],"ans":1,"exp":"形容词性物主代词 teacher’s 后面要接名词：explain → explanation。"},{"q":"“这是一本很有用的书。” This is a very ______ book.","opts":["useful","useless","use","used"],"ans":0,"exp":"修饰名词 book 用形容词：useful 有用的。"},{"q":"We should protect the ______ environment.","opts":["nature","natural","naturally","naturalize"],"ans":1,"exp":"名词 environment 前面用形容词：natural environment 自然环境。"},{"q":"She sings ______.","opts":["beautiful","beautifully","beauty","beautify"],"ans":1,"exp":"修饰动词 sings 要用副词：beautiful → beautifully。"},{"q":"There are many ______ in the park.","opts":["child","childs","children","childrens"],"ans":2,"exp":"child 的复数是 children（不规则复数）。"},{"q":"______, he passed the exam.","opts":["Luck","Lucky","Luckily","Unlucky"],"ans":2,"exp":"修饰整个句子要用副词：Luckily 幸运的是。"},{"q":"He made a ______ to study abroad.","opts":["decide","decision","deciding","decided"],"ans":1,"exp":"make a decision 做出决定，decision 是名词。"},{"q":"The film is ______; I feel ______.","opts":["boring; bored","bored; boring","boring; boring","bored; bored"],"ans":0,"exp":"-ing 形容词形容物（令人…），-ed 形容词形容人（感到…）：boring 的影片让人 bored。"},{"q":"My brother is a good ______.","opts":["driver","drive","driving","drove"],"ans":0,"exp":"a good 后面接表示人的名词：drive → driver 司机。"},{"q":"She has a good ______ of history.","opts":["know","knowledge","knowing","known"],"ans":1,"exp":"a good knowledge of… 对……有丰富的知识；knowledge 是名词。"},{"q":"The ______ is getting worse in this city.","opts":["pollute","pollution","polluted","polluting"],"ans":1,"exp":"定冠词 the 后面接名词：pollute → pollution 污染。"},{"q":"The students are ______ in the story.","opts":["interest","interested","interesting","interests"],"ans":1,"exp":"be interested in 对……感兴趣（人感到兴趣用 -ed 形容词）。"}]}];
 
   /* ======================================================================
      数据区 C：「为什么」讲解（时态 / 句子成分 / 词法）
@@ -911,7 +898,7 @@
        <a class="morph-card" href="#page-dec"><span class="mc-no">04</span><h3>句子成分</h3><p>8 大成分 · 5 种基本句型 · 小词</p><small>主语 · 谓语 · 宾语 · 表语 · 定语 · 状语 · 补语 · 同位语</small></a>
        <a class="morph-card" href="#page-tense"><span class="mc-no">05</span><h3>时态</h3><p>16 种时态 · 4 时间 × 4 状态 · 时态为什么这样构成</p><small>一般现在时 → 过去将来完成进行时</small></a>
        <a class="morph-card" href="#page-tips"><span class="mc-no">06</span><h3>易错对比</h3><p>6 组高频易错 · 标志词口诀</p><small>一般过去时 vs 现在完成时 · for vs since</small></a>
-       <a class="morph-card" href="#page-quiz"><span class="mc-no">07</span><h3>语法小测</h3><p>12 题在线自测 · 即时对错解析</p><small>点选项就出答案和解析</small></a>
+       <a class="morph-card" href="#page-quiz"><span class="mc-no">07</span><h3>语法小测</h3><p>60 题题库 · 5 组自动换</p><small>点选项就出答案和解析</small></a>
      </div>
      <div class="callout">🧭 推荐顺序：<b>单词 → 词变形 → 词法 → 句子成分 → 时态 → 易错对比 → 语法小测</b>。也可以直接用顶部搜索框搜「名词 / 现在完成时 / abandon」。</div>`));
 
@@ -1077,23 +1064,28 @@
       </div>`).join('')}</div>`));
 
 
-  /* ⑫ 语法小测 */
-  html.push(section('quiz', 'PART 07 · QUICK QUIZ', '语法小测：12 题检验一下',
-    '点选项就出对错和解析，答完自动计分。',
-    `<div class="quiz-wrap">
-      <div class="quiz-bar">
-        <span class="quiz-score" id="quizScore">答对 0 / 已答 0</span>
-        <span style="font-size:11px;color:var(--muted)">点一个选项作答 →</span>
-        <button type="button" class="quiz-reset" id="quizReset">↺ 重来</button>
-      </div>
-      ${QUIZ.map((q, i) => `
-      <div class="quiz-item" data-qi="${i}">
+  function quizItemHTML(q, i) {
+    return `<div class="quiz-item" data-qi="${i}">
         <div class="quiz-q"><span class="quiz-no">Q${String(i + 1).padStart(2, '0')}</span><span>${q.q}</span></div>
         <div class="quiz-opts">${q.opts.map((o, j) => `<button type="button" class="quiz-opt" data-i="${j}"><span class="opt-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
         <div class="quiz-exp">💡 <b>答案：${'ABCD'[q.ans]}.</b> ${q.exp}</div>
-      </div>`).join('')}
-    </div>`));
+      </div>`;
+  }
 
+  /* ⑫ 语法小测：5 组 × 12 题 = 60 题，做完一组自动换下一组 */
+  html.push(section('quiz', 'PART 07 · QUICK QUIZ', '语法小测：60 题题库 · 5 组自动换',
+    '共 60 题，每 12 题一组。点选项就出对错和解析；做完一组自动进入下一组，也可点「下一组」。',
+    `<div class="quiz-wrap">
+      <div class="quiz-bar">
+        <span class="quiz-set" id="quizSetLabel">第 1 / 5 组 · 基础词性</span>
+        <span class="quiz-score" id="quizScore">答对 0 / 已答 0</span>
+        <span class="quiz-tip">点选项 → 自动判对错</span>
+        <button type="button" class="quiz-reset" id="quizReset">↺ 重来本组</button>
+        <button type="button" class="quiz-reset quiz-next" id="quizNext">下一组 →</button>
+      </div>
+      <div id="quizList">${QUIZ_SETS[0].items.map(quizItemHTML).join('')}</div>
+      <div class="quiz-done" id="quizDone" role="status" aria-live="polite"></div>
+    </div>`));
 
   /* ⑬ 单词 · 词族速记 */
   html.push(section('vocab-1', 'PART 01 · VOCABULARY · 单词', '词族速记：基础词 + 字母 = 一串新词',
@@ -1409,35 +1401,85 @@
 
   initIrregFilter();
 
-  /* 语法小测 */
+  /* 语法小测（60 题题库 → 5 组 × 12 题，做完自动换组） */
   (function initQuiz() {
     const wrap = document.getElementById('quiz');
+    const listEl = document.getElementById('quizList');
+    const setLabel = document.getElementById('quizSetLabel');
     const scoreEl = document.getElementById('quizScore');
     const reset = document.getElementById('quizReset');
-    let answered = 0, correct = 0;
-    function update() { scoreEl.textContent = '答对 ' + correct + ' / 已答 ' + answered; }
+    const nextBtn = document.getElementById('quizNext');
+    const doneEl = document.getElementById('quizDone');
+    let setIdx = 0, answered = 0, correct = 0, autoTimer = 0;
+
+    const cur = () => QUIZ_SETS[setIdx];
+    const update = () => { scoreEl.textContent = '答对 ' + correct + ' / 已答 ' + answered; };
+
+    function renderSet() {
+      clearTimeout(autoTimer);
+      answered = 0; correct = 0;
+      listEl.innerHTML = cur().items.map(quizItemHTML).join('');
+      setLabel.textContent = '第 ' + (setIdx + 1) + ' / ' + QUIZ_SETS.length + ' 组 · ' + cur().name;
+      doneEl.className = 'quiz-done';
+      doneEl.innerHTML = '';
+      update();
+    }
+
+    function goNext() {
+      setIdx = (setIdx + 1) % QUIZ_SETS.length;
+      renderSet();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     wrap.addEventListener('click', (e) => {
       const btn = e.target.closest('.quiz-opt');
       if (!btn) return;
       const item = btn.closest('.quiz-item');
       if (item.classList.contains('answered')) return;
-      const qi = Number(item.dataset.qi);
-      const chosen = Number(btn.dataset.i);
-      const ans = QUIZ[qi].ans;
+      const qi = Number(item.dataset.qi), chosen = Number(btn.dataset.i);
+      const q = cur().items[qi];
       item.classList.add('answered');
       item.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
-      if (chosen === ans) { btn.classList.add('correct'); correct++; }
-      else { btn.classList.add('wrong'); item.querySelectorAll('.quiz-opt')[ans].classList.add('correct'); }
+      if (chosen === q.ans) { btn.classList.add('correct'); correct++; }
+      else { btn.classList.add('wrong'); item.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct'); }
       answered++; update();
+      if (answered === cur().items.length) {
+        const isLast = setIdx === QUIZ_SETS.length - 1;
+        doneEl.className = 'quiz-done show';
+        doneEl.innerHTML = isLast
+          ? '🎉 <b>第 ' + (setIdx + 1) + ' 组完成：答对 ' + correct + ' / ' + answered + '。</b>60 题全部刷完，即将回到第 1 组重新开始…'
+          : '🎉 <b>第 ' + (setIdx + 1) + ' 组完成：答对 ' + correct + ' / ' + answered + '。</b>2 秒后自动进入第 ' + (setIdx + 2) + ' 组 · ' + QUIZ_SETS[(setIdx + 1) % QUIZ_SETS.length].name + '…';
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(goNext, 2200);
+      }
     });
-    reset.addEventListener('click', () => {
-      answered = 0; correct = 0; update();
-      $$('.quiz-item', wrap).forEach(item => {
-        item.classList.remove('answered');
-        item.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
-      });
-    });
-    update();
+    reset.addEventListener('click', () => renderSet());
+    nextBtn.addEventListener('click', () => { clearTimeout(autoTimer); goNext(); });
+    renderSet();
   })();
 
+
   
+  /* 主题切换：黑（原主题） ↔ 白（白色主题） */
+  (function initTheme() {
+    const btn = document.getElementById('themeToggle');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      const light = document.documentElement.dataset.theme === 'light';
+      if (btn) {
+        btn.textContent = light ? '☾ 黑' : '☀ 白';
+        btn.setAttribute('aria-pressed', String(light));
+        btn.setAttribute('aria-label', light ? '切换到黑色主题' : '切换到白色主题');
+        btn.title = light ? '切换到黑色主题' : '切换到白色主题';
+      }
+      if (meta) meta.setAttribute('content', light ? '#f4f8fb' : '#070c14');
+    }
+    if (btn) btn.addEventListener('click', () => {
+      const light = document.documentElement.dataset.theme === 'light';
+      if (light) document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.dataset.theme = 'light';
+      try { localStorage.setItem('wordatlas-theme', light ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
